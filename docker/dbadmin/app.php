@@ -17,9 +17,6 @@ return [
          * - bulma: Bulma Admin One template: https://github.com/vikdiesel/admin-one-bulma-dashboard
          */
         'template' => 'bulma',
-        'assets' => [
-            'url' => '/dbadmin-0.15.1',
-        ],
         'query' => [
             // 'cm' for CodeMirror or 'ace' for Ace Editor.
             'editor' => 'cm',

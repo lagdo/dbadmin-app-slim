@@ -1,5 +1,9 @@
 <?php $this->extends('dbadmin::layout') ?>
 
+<?php $this->block('pageTitle') ?>
+<?= __('Audit') ?>
+<?php $this->endblock() ?>
+
 <?php $this->block('htmlHeader') ?>
 <?= $this->jaxon->getCss()?>
 

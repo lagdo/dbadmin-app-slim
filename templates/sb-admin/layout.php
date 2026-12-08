@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="Jaxon DbAdmin">
     <meta name="author" content="Thierry Feuzeu">
-    <title>Jaxon DbAdmin</title>
+    <title>Jaxon DbAdmin &mdash; <?= $this->pageTitle ?></title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css" />
-    <link href="/sb-admin/css/styles.css" rel="stylesheet" />
+    <?php $this->include('layout::header', ['htmlHeader' => $this->htmlHeader]) ?>
+
+    <link href="/sb-admin/styles.css" rel="stylesheet" />
     <style>
       html {
         font-size: 14px;
@@ -18,8 +19,6 @@
         max-width: 700px;
       }
     </style>
-
-    <?= $this->htmlHeader ?>
   </head>
   <body>
     <div id="layoutSidenav">
@@ -30,30 +29,6 @@
       </div>
     </div>
 
-    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.0/dist/jquery.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
-
-    <?= $this->htmlFooter ?>
-
-    <script src="/jaxon/dialogs.js"></script>
-    <script type="javascript">
-        jaxon.dom.ready(() => jaxon.dialog.config({
-            "labels":{
-                "confirm":{
-                    "yes":"Yes",
-                    "no":"No"
-                }
-            },
-            "defaults":{
-                "modal":"bootstrap5",
-                "toast":"notyf",
-                "alert":"sweetalert",
-                "confirm":"sweetalert"
-            }
-        }));
-    </script>
+    <?php $this->include('layout::footer', ['htmlFooter' => $this->htmlFooter]) ?>
   </body>
 </html>

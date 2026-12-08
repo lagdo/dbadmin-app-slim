@@ -29,17 +29,19 @@ return function(App $app) {
     // Middleware to register the DbAdmin package.
     $adminConfig = function(Request $request, RequestHandler $handler): Response {
         $baseDir = dirname(__DIR__);
-        DbAdminPackage::register("$baseDir/config/dbadmin", '/jaxon');
+        DbAdminPackage::register("$baseDir/config/dbadmin", '/jaxon', 'dbadmin-0.16.0');
 
         $jaxon = jaxon();
         $template = $jaxon->getAppOption('template', '');
         $view = $jaxon->view();
+        $view->addNamespace('layout', "$baseDir/templates/layout", '.php', 'jaxon');
         $view->addNamespace('dbadmin', "$baseDir/templates/$template", '.php', 'jaxon');
         $view->shareValues([
             'jaxon' => $jaxon,
             'di' => $jaxon->di(),
             'ui' => AdminUiBuilder::class,
             'package' => DbAdminPackage::class,
+            'queryEditor' => $jaxon->di()->g(DbAdminPackage::class)->editor(),
         ]);
 
         // Call the Jaxon Psr7 config middleware.
@@ -51,17 +53,19 @@ return function(App $app) {
     // Middleware to register the DbAudit package.
     $auditConfig = function(Request $request, RequestHandler $handler): Response {
         $baseDir = dirname(__DIR__);
-        DbAuditPackage::register("$baseDir/config/dbadmin", '/audit/jaxon');
+        DbAuditPackage::register("$baseDir/config/dbadmin", '/audit/jaxon', 'dbaudit-0.16.0');
 
         $jaxon = jaxon();
         $template = $jaxon->getAppOption('template', '');
         $view = $jaxon->view();
+        $view->addNamespace('layout', "$baseDir/templates/layout", '.php', 'jaxon');
         $view->addNamespace('dbadmin', "$baseDir/templates/$template", '.php', 'jaxon');
         $view->shareValues([
             'jaxon' => $jaxon,
             'di' => $jaxon->di(),
             'ui' => AuditUiBuilder::class,
             'package' => DbAuditPackage::class,
+            'queryEditor' => '',
         ]);
 
         // Call the Jaxon Psr7 config middleware.

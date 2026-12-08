@@ -5,7 +5,12 @@
 
 .button {
   height: 35px;
-  padding: 7px 9px;
+}
+
+.dropdown-trigger .button {
+  padding-top: 9px;
+  padding-left: 9px;
+  padding-right: 9px;
 }
 
 .buttons.is-fullwidth .button,
@@ -111,10 +116,15 @@ nav.panel.is-menu.is-horizontal .panel-block:last-child {
   border-end-end-radius: var(--bulma-control-radius);
 }
 
-/* Avoid doubled borders between adjacent controls */
-.field.has-addons > .control:is(.is-checkbox, .is-radio, .is-switch)
-  + .control:is(.is-checkbox, .is-radio, .is-switch) {
-  margin-inline-start: -1px;
+/* Fix the borders. Those of the first and last elements are displayed in priority. */
+.field.has-addons .control {
+  position: relative;
+}
+.field.has-addons .control:not(:first-child, :last-child) {
+  z-index: 0;
+}
+.field.has-addons .control:is(:first-child, :last-child) {
+  z-index: 1;
 }
 
 /* Remove default label margins and keep contents vertically aligned */
@@ -156,4 +166,24 @@ nav.panel.is-menu.is-horizontal .panel-block:last-child {
   right: auto;
   top: 50%;
   transform: translate(50%, -50%);
+}
+
+/* Keep the borders on disabled inputs. */
+.control input[disabled], .control input[disabled]:hover,
+.control select[disabled], .control select[disabled]:hover {
+  border: 1px solid var(--bulma-input-border-color);
+}
+
+/* Show the default curson on disabled elements. */
+.select fieldset[disabled] select, .select select[disabled], [disabled].button,
+[disabled].file-cta, [disabled].file-name, [disabled].input,
+[disabled].pagination-ellipsis, [disabled].pagination-link,
+[disabled].pagination-next, [disabled].pagination-previous, [disabled].textarea,
+fieldset[disabled] .button, fieldset[disabled] .file-cta,
+fieldset[disabled] .file-name, fieldset[disabled] .input,
+fieldset[disabled] .pagination-ellipsis, fieldset[disabled] .pagination-link,
+fieldset[disabled] .pagination-next, fieldset[disabled] .pagination-previous,
+fieldset[disabled] .select select, fieldset[disabled] .textarea {
+	/*cursor: not-allowed;*/
+	cursor: default;
 }

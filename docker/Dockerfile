@@ -1,4 +1,4 @@
-ARG DBADMIN_VERSION=0.15.1
+ARG DBADMIN_VERSION=0.16.0
 
 # Root builder
 FROM lagdo/alpine-php-free-unit
