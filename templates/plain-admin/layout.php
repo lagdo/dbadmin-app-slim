@@ -8,7 +8,10 @@
     <meta name="author" content="Thierry Feuzeu">
     <title>Jaxon DbAdmin &mdash; <?= $this->pageTitle ?></title>
 
-    <?php $this->include('layout::header', ['htmlHeader' => $this->htmlHeader]) ?>
+    <?php $this->include('layout::header', [
+        'htmlHeader' => $this->htmlHeader,
+        'queryEditor' => $this->queryEditor,
+    ]) ?>
 
     <link rel="stylesheet" href="/plain-admin/bootstrap.min.css" />
     <link rel="stylesheet" href="/plain-admin/main.css" />
@@ -28,6 +31,9 @@
       </main>
     </div>
 
-    <?php $this->include('layout::footer', ['htmlFooter' => $this->htmlFooter]) ?>
+    <?php $this->include('layout::footer', [
+        'htmlFooter' => $this->htmlFooter,
+        'queryEditor' => $this->queryEditor,
+    ]) ?>
   </body>
 </html>

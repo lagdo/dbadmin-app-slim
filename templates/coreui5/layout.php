@@ -8,7 +8,10 @@
     <meta name="author" content="Thierry Feuzeu">
     <title>Jaxon DbAdmin &mdash; <?= $this->pageTitle ?></title>
 
-    <?php $this->include('layout::header', ['htmlHeader' => $this->htmlHeader]) ?>
+    <?php $this->include('layout::header', [
+        'htmlHeader' => $this->htmlHeader,
+        'queryEditor' => $this->queryEditor,
+    ]) ?>
 
     <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.9.0/dist/css/coreui.min.css" rel="stylesheet" integrity="sha384-9DZ6o3pJWcTwBR8W196XizUEf2kNMD35tkeyWqOB0yzml+nZrEe/13PMCpAIrT4r" crossorigin="anonymous">
     <style>
@@ -27,6 +30,9 @@
       </main>
     </div>
 
-    <?php $this->include('layout::footer', ['htmlFooter' => $this->htmlFooter]) ?>
+    <?php $this->include('layout::footer', [
+        'htmlFooter' => $this->htmlFooter,
+        'queryEditor' => $this->queryEditor,
+    ]) ?>
   </body>
 </html>
