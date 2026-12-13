@@ -1,7 +1,5 @@
 <?php
 
-use App\Facade\Session;
-use App\Response\ResponseStream;
 use DI\Container;
 use Dotenv\Dotenv;
 use Jaxon\Config\Config;
@@ -17,6 +15,7 @@ use Psr\Http\Server\RequestHandlerInterface as RequestHandler;
 use Psr\Log\LoggerInterface;
 use Slim\App;
 use Slim\Factory\AppFactory;
+use Slim\Psr7\NonBufferedBody;
 use Slim\Routing\RouteCollectorProxy as Group;
 use SlimSession\Helper as SessionHelper;
 
@@ -110,8 +109,8 @@ $app->get('/export/{filename}', function(Request $_, Response $response, array $
     /** @var ExportService */
     $service = Export::instance();
     $options = $service->options($filename, ['timeLimit' => 0]);
-    $exports = $options === null ? null : $service->export($options);
-    if ($exports === null) {
+    $outputs = $options === null ? null : $service->export($options);
+    if ($outputs === null) {
         $response->getBody()->write("Unable to export file $filename.");
         return $response->withStatus(403)
             ->withHeader('Content-Type', 'text/plain');
@@ -120,13 +119,25 @@ $app->get('/export/{filename}', function(Request $_, Response $response, array $
     // Unlock the session before starting the streaming, so the next requests can be processed.
     session_write_close();
 
-    $stream = new ResponseStream($exports);
-    return $response->withBody($stream)
+    $response = $response->withBody(new NonBufferedBody())
         ->withHeader('Content-Type', $options->contentType())
         ->withHeader('Content-Disposition', $options->contentDisposition())
         ->withHeader('Cache-Control', 'no-cache')
         ->withHeader('Connection', 'keep-alive')
         ->withHeader('X-Accel-Buffering', 'no');
+    $body = $response->getBody();
+
+    // The returned value is a closure.
+    if (is_a($outputs, Closure::class)) {
+        $outputs($body->write(...));
+        return $response;
+    }
+
+    // The returned value is a generator.
+    foreach ($outputs as $output) {
+        $body->write($output);
+    }
+    return $response;
 })->setName('dbadmin_export')
     ->add($adminConfigMiddleware)
     ->add($authCheckMiddleware)
@@ -138,8 +149,8 @@ $app->get('/import/{filename}', function(Request $_, Response $response, array $
     /** @var ImportService */
     $service = Import::instance();
     $options = $service->options($filename, ['timeLimit' => 0]);
-    $imports = $options === null ? null : $service->import($options);
-    if ($imports === null) {
+    $outputs = $options === null ? null : $service->import($options);
+    if ($outputs === null) {
         $response->getBody()->write("Unable to import file $filename.");
         return $response->withStatus(403)
             ->withHeader('Content-Type', 'text/plain');
@@ -148,13 +159,17 @@ $app->get('/import/{filename}', function(Request $_, Response $response, array $
     // Unlock the session before starting the streaming, so the next requests can be processed.
     session_write_close();
 
-    $stream = new ResponseStream($imports);
-    return $response->withBody($stream)
+    $response = $response->withBody(new NonBufferedBody())
         ->withHeader('Content-Type', $options->contentType())
         ->withHeader('Content-Disposition', $options->contentDisposition())
         ->withHeader('Cache-Control', 'no-cache')
         ->withHeader('Connection', 'keep-alive')
         ->withHeader('X-Accel-Buffering', 'no');
+    $body = $response->getBody();
+    foreach ($outputs as $output) {
+        $body->write($output);
+    }
+    return $response;
 })->setName('dbadmin_import')
     ->add($adminConfigMiddleware)
     ->add($authCheckMiddleware)

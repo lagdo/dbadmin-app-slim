@@ -5,10 +5,14 @@
  */
 return [
     /*
+     * Jaxon storage drivers.
+     */
+    'drivers' => [],
+
+    /*
      * The storage adapters.
      */
-    'adapters' => [
-    ],
+    'adapters' => [],
 
     /*
      * The storage units.
@@ -16,12 +20,10 @@ return [
      * For remote storage systems like AWS S3, GCP Storage or Azure Blob, the tmp_dir
      * option can specify a temporary storage location for the database dumps.
      */
-    'stores' => [
-    ],
+    'stores' => [],
 
     /*
      * The upload storage options.
      */
-    'upload' => [
-    ],
+    'upload' => [],
 ];
